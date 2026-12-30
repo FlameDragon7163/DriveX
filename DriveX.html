@@ -30,6 +30,11 @@ button{font:600 15px var(--font);color:#fff;background:var(--accent);border:0;bo
 button:hover{filter:brightness(1.12)}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 button[data-gfx]{flex-basis:30%!important}
+#cars button{flex-basis:30%}
+#uname{font:600 15px var(--font);color:var(--ink);background:#ffffff12;border:1px solid var(--line);border-radius:12px;padding:11px 14px;user-select:text;-webkit-user-select:text;touch-action:auto}
+#uname:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#menu>*{flex-shrink:0}
+#go{position:sticky;bottom:0;z-index:1}
 button.opt{flex:1;padding:9px 8px;border-radius:9px;background:transparent;color:var(--muted)}
 button.opt[aria-pressed="true"]{background:var(--ink);color:#0b0d12}
 #top{position:absolute;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
@@ -64,6 +69,10 @@ body.touch #radar{display:none}
     <p id="blurb" hidden></p>
     <div class="row" role="group" aria-label="Vehicle"><button class="opt" data-veh="bike" aria-pressed="true">Bike</button><button class="opt" data-veh="car" aria-pressed="false">Car</button></div>
     <div class="row" role="group" aria-label="Mode"><button class="opt" data-kind="chase" aria-pressed="true">Chase</button><button class="opt" data-kind="race" aria-pressed="false">Race</button><button class="opt" data-kind="free" aria-pressed="false">Free roam</button></div>
+    <label class="lbl" for="uname">Username</label>
+    <input id="uname" maxlength="16" placeholder="Pick a name" autocomplete="off" spellcheck="false">
+    <div class="lbl">Car</div>
+    <div class="row" id="cars" role="group" aria-label="Car model" style="flex-wrap:wrap"></div>
     <div class="lbl">Graphics</div>
     <div class="row" role="group" aria-label="Graphics" style="flex-wrap:wrap"><button class="opt" data-gfx="auto">Auto</button><button class="opt" data-gfx="low">Low</button><button class="opt" data-gfx="medium">Medium</button><button class="opt" data-gfx="high">High</button><button class="opt" data-gfx="veryhigh">Very high</button><button class="opt" data-gfx="ultra">Ultra</button><button class="opt" data-gfx="max">Max</button></div>
     <button id="go">Start</button>
@@ -688,6 +697,11 @@ const TYPES={
  sedan:{L:4.72,W:1.86,H:1.50,wb:2.82,R:.335,belt:.92,sill:.19,hoodTip:.74,tailTop:.92,deck:.98,fBumper:.56,rBumper:.52,zCowl:-.94,zRF:-.26,zRR:.86,zBase:1.62,archFlare:.044,waistIn:.026,roofW:.78,noseTaper:.15,tailTaper:.12,splitter:.02,lip:true},
  suv:  {L:4.70,W:1.96,H:1.82,wb:2.80,R:.385,belt:1.07,sill:.25,hoodTip:.95,tailTop:1.08,deck:1.12,fBumper:.72,rBumper:.68,zCowl:-.98,zRF:-.36,zRR:1.82,zBase:2.16,archFlare:.056,waistIn:.020,roofW:.84,noseTaper:.12,tailTaper:.085,splitter:.0,lip:false},
  hatch:{L:4.18,W:1.82,H:1.54,wb:2.62,R:.325,belt:.92,sill:.19,hoodTip:.73,tailTop:.92,deck:.97,fBumper:.54,rBumper:.52,zCowl:-.90,zRF:-.22,zRR:1.38,zBase:1.88,archFlare:.048,waistIn:.024,roofW:.79,noseTaper:.14,tailTaper:.10,splitter:.022,lip:false},
+ pickup:{L:5.30,W:2.00,H:1.90,wb:3.35,R:.41,belt:1.12,sill:.30,hoodTip:.98,tailTop:.98,deck:1.00,fBumper:.74,rBumper:.70,zCowl:-1.18,zRF:-.62,zRR:.38,zBase:.56,archFlare:.070,waistIn:.012,roofW:.83,noseTaper:.09,tailTaper:.05,splitter:0,lip:false},
+ wagon:{L:4.85,W:1.88,H:1.52,wb:2.92,R:.34,belt:.91,sill:.18,hoodTip:.72,tailTop:.93,deck:.99,fBumper:.54,rBumper:.54,zCowl:-.96,zRF:-.28,zRR:1.76,zBase:2.20,archFlare:.046,waistIn:.026,roofW:.79,noseTaper:.15,tailTaper:.09,splitter:.022,lip:false},
+ muscle:{L:4.98,W:1.98,H:1.38,wb:2.95,R:.365,belt:.90,sill:.18,hoodTip:.76,tailTop:.90,deck:.96,fBumper:.56,rBumper:.54,zCowl:-.42,zRF:.18,zRR:.98,zBase:1.72,archFlare:.072,waistIn:.040,roofW:.74,noseTaper:.08,tailTaper:.08,splitter:.030,lip:true},
+ supercar:{L:4.55,W:2.04,H:1.17,wb:2.70,R:.35,belt:.78,sill:.13,hoodTip:.48,tailTop:.86,deck:.90,fBumper:.40,rBumper:.48,zCowl:-.98,zRF:-.22,zRR:.42,zBase:1.50,archFlare:.085,waistIn:.085,roofW:.68,noseTaper:.24,tailTaper:.07,splitter:.055,lip:true},
+ van:{L:5.05,W:2.00,H:2.20,wb:3.20,R:.36,belt:1.18,sill:.27,hoodTip:.92,tailTop:1.14,deck:1.18,fBumper:.68,rBumper:.66,zCowl:-1.55,zRF:-.98,zRR:2.20,zBase:2.34,archFlare:.040,waistIn:.010,roofW:.86,noseTaper:.12,tailTaper:.04,splitter:0,lip:false},
  coupe:{L:4.54,W:1.90,H:1.41,wb:2.68,R:.35,belt:.89,sill:.17,hoodTip:.67,tailTop:.87,deck:.94,fBumper:.50,rBumper:.50,zCowl:-.86,zRF:-.14,zRR:.74,zBase:1.58,archFlare:.064,waistIn:.032,roofW:.76,noseTaper:.16,tailTaper:.10,splitter:.032,lip:true}
 };
 
@@ -1224,6 +1238,47 @@ function carModel(paint,police,type='coupe'){
   }
  }
 
+ const slab=(m,x,y,z,w,h,d)=>mesh(new T.BoxGeometry(w,h,d),m,g,x,y,z);
+ if(type==='pickup'){
+  const a=zBase+.14,b=zR-.06,len=b-a,mid=(a+b)/2,floorY=deck+.05,wall=.30,bx=hw-.14;
+  slab(wellMat,0,floorY,mid,bx*2,.03,len);
+  for(let i=-3;i<=3;i++)slab(satin,i*.22,floorY+.022,mid,.05,.012,len-.12);
+  for(const s of[-1,1]){slab(body,s*bx,floorY+wall/2,mid,.10,wall,len);slab(M.carbon,s*bx,floorY+wall+.015,mid,.13,.035,len);
+   carStrip([[s*.62,floorY,a+.04],[s*.62,H-.22,a+.06],[s*.34,H-.16,a+.08]],.035,M.carbon,g,1,1,10,8);
+   slab(M.carbon,s*(hw+.02),sill+.02,0,.20,.07,wb*.58);}
+  slab(M.carbon,0,H-.16,a+.08,.72,.06,.06);
+  slab(body,0,floorY+wall/2,a,bx*2,wall,.09);slab(body,0,floorY+wall/2,b,bx*2,wall,.09);
+  slab(chrome,0,floorY+wall*.62,b+.052,.28,.05,.02);
+ }else if(type==='wagon'){
+  for(const s of[-1,1]){const pts=[];for(let i=0;i<=8;i++){const z=lerp(zRF+.15,zRR-.1,i/8);pts.push([s*(ghHalfW(z,1)-.07),roofEdgeY(z)+.058,z]);}
+   carStrip(pts,.016,M.carbon,g,1,1,14,6);
+   for(const fz of[zRF+.22,zRR-.18])slab(M.carbon,s*(ghHalfW(fz,1)-.07),roofEdgeY(fz)+.03,fz,.04,.05,.1);}
+  slab(M.carbon,0,roofEdgeY(zRR)+.03,zRR+.07,W*.66,.03,.24);
+ }else if(type==='muscle'){
+  for(const s of[-1,1]){const pts=[];for(let i=0;i<=10;i++){const z=lerp(zF+.34,zCowl-.05,i/10);pts.push([s*.17,lerp(hoodTip,belt,smoothStep(0,1,i/10))+.105,z]);}
+   carStrip(pts,.075,M.carbon,g,1,.12,20,10);
+   const roof=[];for(let i=0;i<=8;i++){const z=lerp(zRF,zRR,i/8);roof.push([s*.17,roofCenterY(z)+.006,z]);}
+   carStrip(roof,.075,M.carbon,g,1,.12,12,10);}
+  mesh(loft([[-.30,.20,0,.05,4,.8],[0,.23,0,.13,4,.8],[.30,.21,0,.11,4,.8]]),M.carbon,g,0,belt+.04,(zF+zCowl)/2+.2);
+  slab(grilleMat,0,belt+.115,(zF+zCowl)/2-.1,.30,.05,.02);
+  slab(M.carbon,0,deck+.085,zR-.22,W*.78,.045,.22);
+ }else if(type==='supercar'){
+  for(const s of[-1,1]){
+   for(let i=0;i<3;i++){const z=.55+i*.13,x=sideX(z,.55,s)+s*.012;carStrip([[x,.34,z-.1],[x+s*.01,.5,z],[x,.66,z+.08]],.028,wellMat,g,.7,1,10,8);}
+   slab(M.carbon,s*(hw-.1),sill+.02,zF+.3,.34,.035,.3);
+  }
+  for(let i=0;i<5;i++){const z=zRR+.22+i*.17;slab(M.carbon,0,yTop(z)+.075,z,.66,.02,.09);}
+  slab(M.carbon,0,deck+.09,zR-.16,W*.84,.03,.24);
+  for(const s of[-1,1])slab(M.carbon,s*.6,deck+.045,zR-.18,.05,.11,.14);
+ }else if(type==='van'){
+  for(const s of[-1,1]){
+   for(const vv of[.32,.62]){const pts=[];for(let i=0;i<=10;i++){const z=lerp(zFA+ar+.1,zRA-ar-.1,i/10);pts.push([sideX(z,vv,s)+s*.008,lerp(yBot(z),yTop(z),vv),z]);}
+    carStrip(pts,.022,M.carbon,g,.5,1,16,6);}
+   const top=[];for(let i=0;i<=8;i++){const z=lerp(zRF+.2,zRR-.2,i/8);top.push([s*.5,roofCenterY(z)+.07,z]);}
+   carStrip(top,.022,satin,g,1,1,14,6);
+  }
+  for(let i=0;i<4;i++){const z=lerp(zRF+.35,zRR-.35,i/3);slab(satin,0,roofCenterY(z)+.07,z,1.04,.03,.06);}
+ }
  const car=merge(g);
  car.userData.anchors=anchors;
  for(const x of[-1,1])for(const f of[1,-1]){
@@ -1841,11 +1896,24 @@ function boom(freq,len,vol){if(!AC)return;const s=AC.createBufferSource();s.buff
 function horn(){if(!AC)return;const g=AC.createGain();g.gain.value=.08;g.connect(snd.out);for(const f of[370,466]){const o=AC.createOscillator();o.type='square';o.frequency.value=f;o.connect(g);o.start();o.stop(AC.currentTime+.4);}}
 
 /* ---------- state ---------- */
-const S={mode:'menu',kind:'chase',veh:'bike',x:1.75,vx:0,v:0,hp:100,nos:1,score:0,t:0,menuT:0,shake:0,hurt:0,slow:0,cam:0,copGap:26,gear:1,rpm:.1,inv:0,msgT:0,dead:0,head:0,steer:0,count:0,raceT:0,place:6,finished:0};
+const S={mode:'menu',model:0,kind:'chase',veh:'bike',x:1.75,vx:0,v:0,hp:100,nos:1,score:0,t:0,menuT:0,shake:0,hurt:0,slow:0,cam:0,copGap:26,gear:1,rpm:.1,inv:0,msgT:0,dead:0,head:0,steer:0,count:0,raceT:0,place:6,finished:0};
 const fire={on:false,t:0,z:0,r:1,delay:0};
 function say(text,t=1.6){const m=$('msg');m.textContent=text;S.msgT=t;m.style.opacity=clamp(t*3,0,1);}
 /* ---------- vehicles, rivals, open city ---------- */
-const pcar=gt3rsModel();pcar.visible=false;bike.add(pcar);
+const CARS=[['gt3','GT3',0x565b62],['sedan','Sedan',0x1b3e72],['suv','SUV',0x0c5149],['hatch','Hatchback',0xc2410c],['coupe','Coupe',0x6e0b14],
+ ['pickup','Pickup',0x8a1c1c],['wagon','Wagon',0x5b6b82],['muscle','Muscle',0xe0a100],['supercar','Supercar',0xd01c1f],['van','Van',0xd9dde2]];
+const carProtos=[];
+function carProto(i){
+ if(!carProtos[i]){const[type,,colour]=CARS[i];
+  if(type==='gt3')carProtos[i]=gt3rsModel();
+  else{const paint=phys(colour,{metalness:.55,roughness:.22,envMapIntensity:1.85});carProtos[i]=carModel(paint,false,type);}}
+ return carProtos[i];
+}
+let pcar=carProto(0).clone(),pcarModel=0;pcar.visible=false;bike.add(pcar);
+function usePlayerCar(){
+ if(pcarModel===S.model)return;
+ const next=carProto(S.model).clone();bike.remove(pcar);pcar=next;pcarModel=S.model;bike.add(pcar);
+}
 const isCar=()=>S.veh==='car';
 const rivalCols=[0x1450d8,0xe8a800,0x14984a,0x8a2be2,0xe8e8ec];
 const rivalPool={};
@@ -1979,7 +2047,7 @@ function rideFree(dt,I){
  leanG.rotation.z=damp(leanG.rotation.z,lean,9,dt);pcar.rotation.z=damp(pcar.rotation.z,S.steer*clamp(S.v/900,0,.05),6,dt);
  const steerA=-S.steer*(car?.55:.35)/(1+Math.abs(S.v)/22);steer.rotation.y=steerA;rollWheels(pcar,S.v,dt,steerA);wheelRim.rotation.z=steerA*3.5;
  wheels.forEach(w=>w.rotation.x-=WSPIN(S.v)*dt);
- flame.visible=boosting&&!car;flame.scale.y=rnd(1.3,.7);carFlames.forEach(f=>{f.visible=boosting&&car;f.scale.y=rnd(1.3,.7);});
+ flame.visible=boosting&&(!car||!S.model);flame.scale.y=rnd(1.3,.7);carFlames.forEach(f=>{f.visible=boosting&&car;f.scale.y=rnd(1.3,.7);});
  if(!car)poseRider(dt,Math.abs(S.v),clamp(-leanG.rotation.z/.6,-1,1),I.brk>.2&&S.v>1,steerA);
  S.score+=Math.abs(S.v)*dt;
 }
@@ -2289,8 +2357,11 @@ function bumpObstacles(){
    if(d<m&&d>0){p.x+=dx/d*(m-d);p.z+=dz/d*(m-d);S.x=p.x;if(Math.abs(S.v)>6){spark(V(p.x-dx/d*r,.6,p.z-dz/d*r),V(0,1,0),24);S.shake=Math.max(S.shake,.7);boom(600,.3,.5);damage(5);}S.v*=.55;}}}
 }
 function setVehicle(){
- const car=isCar();leanG.rotation.z=0;pcar.rotation.z=0;
- (car?pcar:body).add(flame);flame.position.set(...(car?[0,.29,2.42]:[.235,.62,1.23]));carFlames.forEach(f=>pcar.add(f));
+ usePlayerCar();const car=isCar();leanG.rotation.z=0;pcar.rotation.z=0;
+ (car?pcar:body).add(flame);
+ const type=CARS[S.model][0],stock=type==='gt3',tail=stock?2.42:TYPES[type].L/2+.14,pipeY=stock?.29:TYPES[type].sill+.14;
+ flame.position.set(...(car?[0,pipeY,tail]:[.235,.62,1.23]));flame.visible=false;
+ carFlames.forEach((f,i)=>{pcar.add(f);f.position.set((i?1:-1)*(stock?.068:.5),pipeY,tail);});
  finalMat.uniforms.maskR.value.set(...(car?[2.7,4.4]:[1.7,3.4]));applyView();
 }
 function clearBlock(){for(const q of block.pieces){scene.remove(q.m);q.m.geometry.dispose();}block.pieces=[];block.broken=true;block.z=1e9;block.cars.forEach(c=>c.visible=false);}
@@ -2323,11 +2394,27 @@ function gameOver(){
 }
 function nextView(){if(S.mode==='menu')return;S.cam=(S.cam+1)%4;applyView();say(['CHASE CAM','CLOSE CAM','FAR CAM','FIRST PERSON'][S.cam],.8);const b=bike.position;camera.position.set(b.x,b.y+2,b.z+4);camLook.set(b.x,1,b.z-5);}
 function toMenu(){paused=false;if(AC)AC.resume();S.mode='menu';S.menuT=0;say('',0);reset();showMenu('Drive<span>X</span>',INTRO,'Start');}
-function start(){initAudio();if(AC)AC.resume();paused=false;reset();S.mode='ride';$('menu').hidden=true;$('hud').hidden=false;$('go').blur();say(S.kind==='race'?'3':S.kind==='free'?'FREE ROAM':'GO',1.2);}
+function start(){
+ if(S.kind==='free'&&!cleanName(uname.value)){uname.placeholder='Enter a username to join';uname.focus();return;}
+ uname.blur();sendJoin();initAudio();if(AC)AC.resume();paused=false;reset();S.mode='ride';$('menu').hidden=true;$('hud').hidden=false;$('go').blur();say(S.kind==='race'?'3':S.kind==='free'?'FREE ROAM':'GO',1.2);}
 $('go').onclick=start;$('back').onclick=toMenu;$('view').onclick=e=>{e.target.blur();nextView();};
 function choose(key,val){S[key]=val;document.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===val));toMenu();}
 document.querySelectorAll('[data-veh]').forEach(b=>b.onclick=()=>choose('veh',b.dataset.veh));
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>choose('kind',b.dataset.kind));
+
+/* ---------- username and car choice ---------- */
+const uname=$('uname');
+const cleanName=v=>String(v).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g,'').trim().slice(0,16);
+const store=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+uname.value=cleanName(load('dx-name')||'');
+uname.addEventListener('input',()=>store('dx-name',cleanName(uname.value)));
+uname.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();start();}if(e.key==='Escape')uname.blur();});
+const carButtons=CARS.map(([,label],i)=>{const b=document.createElement('button');b.className='opt';b.textContent=label;$('cars').appendChild(b);
+ b.onclick=()=>pickCar(i,true);return b;});
+function markCar(){carButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===S.model));}
+function pickCar(i,drive){S.model=i;store('dx-car',i);markCar();if(drive)choose('veh','car');}
+{const i=+load('dx-car');S.model=CARS[i]?i:0;markCar();}
 
 /* ---------- graphics settings ---------- */
 function setGfx(v){gfx=['low','medium','high','veryhigh','ultra','max'].includes(v)?v:'auto';quality={auto:1,low:.55,medium:.75,high:1,veryhigh:1,ultra:1,max:1}[gfx];
@@ -2414,7 +2501,7 @@ function ride(dt,I){
  bike.rotation.y=-S.yaw*(car?1.5:1.15);
  const steerA=-steerI*(car?.48:.30)/(1+S.v/180);S.wheelA=damp(S.wheelA||0,steerA,10,dt);steer.rotation.y=S.wheelA;rollWheels(pcar,S.v,dt,S.wheelA);wheelRim.rotation.z=S.wheelA*3.5;
  wheels.forEach(w=>w.rotation.x-=WSPIN(S.v)*dt);
- flame.visible=boosting&&!car;flame.scale.y=rnd(1.3,.7);carFlames.forEach(f=>{f.visible=boosting&&car;f.scale.y=rnd(1.3,.7);});
+ flame.visible=boosting&&(!car||!S.model);flame.scale.y=rnd(1.3,.7);carFlames.forEach(f=>{f.visible=boosting&&car;f.scale.y=rnd(1.3,.7);});
  if(!car)poseRider(dt,S.v,clamp(-leanG.rotation.z/.6,-1,1),I.brk>.2,steerA);
  if(boosting)S.shake=Math.max(S.shake,.25);
 }
@@ -2697,16 +2784,31 @@ $('timebtn').onclick=e=>{skipTime();e.currentTarget.blur();};$('wxbtn').onclick=
 const others=new Map(),tag=document.createElement('div');let ws,myId;
 tag.style.cssText='position:fixed;left:12px;bottom:8px;color:#fff;font:12px sans-serif;text-shadow:0 0 4px #000;z-index:9';document.body.appendChild(tag);
 const online=()=>S.kind==='free'&&S.mode==='ride';
-function drop(id){const o=others.get(id);if(o){scene.remove(o.g);others.delete(id);}}
+function drop(id){const o=others.get(id);if(o){scene.remove(o.g);o.label.material.map.dispose();o.label.material.dispose();others.delete(id);}}
+function nameTag(text){
+ const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');
+ g.font='700 48px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';
+ const w=Math.min(500,g.measureText(text).width+48);
+ g.fillStyle='#0b0d12cc';g.fillRect(256-w/2,10,w,76);g.fillStyle='#fff';g.fillText(text,256,50,w-32);
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;
+ const s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false,toneMapped:false}));s.scale.set(3.2,.6,1);return s;
+}
+function sendJoin(){if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'join',name:cleanName(uname.value),car:S.model}));}
 function connect(){
  ws=new WebSocket(location.protocol.startsWith('http')?location.origin.replace(/^http/,'ws'):'ws://localhost:8080');
+ ws.onopen=sendJoin;
  ws.onmessage=e=>{const m=JSON.parse(e.data);
   if(m.t==='hi')myId=m.id;
   else if(m.t==='fix'){if(online()){bike.position.set(...m.p);S.v=0;}}
   else if(online()){const seen=new Set();
-   for(const [id,x,y,z,h,v,car] of m.near){seen.add(id);let o=others.get(id);
-    if(o&&o.car!==car){drop(id);o=null;}
-    if(!o){const g=rivalModels(car?'car':'bike')[id%5].g.clone();g.visible=true;g.position.set(x,y,z);g.rotation.y=h;scene.add(g);others.set(id,o={g,car});}
+   for(const [id,x,y,z,h,v,car,name,model] of m.near){seen.add(id);let o=others.get(id);
+    const key=name+'|'+(car?'c'+model:'b');
+    if(o&&o.key!==key){drop(id);o=null;}
+    if(!o){let g;
+     if(car){g=new T.Group();g.add(carProto(CARS[model]?model:0).clone());}else g=rivalModels('bike')[id%5].g.clone();
+     const type=car?(CARS[model]||CARS[0])[0]:null;
+     const label=nameTag(name||'Player '+id);label.position.y=!car?2.15:type==='gt3'?1.95:TYPES[type].H+.6;g.add(label);
+     g.visible=true;g.position.set(x,y,z);g.rotation.y=h;scene.add(g);others.set(id,o={g,car,key,label});}
     Object.assign(o,{x,y,z,h,v});}
    for(const id of [...others.keys()])if(!seen.has(id))drop(id);
    tag.textContent='Online: '+m.total+' · nearby: '+m.near.length;}};
